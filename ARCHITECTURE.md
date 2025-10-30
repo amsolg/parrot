@@ -24,7 +24,7 @@ La première phase se concentre exclusivement sur la **capture des notifications
 ## API Fondamentale : UserNotificationListener
 
 ### Contraintes Critiques
-- **Prérequis système** : Windows 10 version 10.0.14393.0 minimum
+- **Prérequis système** : Windows 10 version 10.0.17763.0 minimum (version 1809, octobre 2018)
 - **Permission utilisateur** : Consentement explicite requis via `RequestAccessAsync()`
 - **Thread UI obligatoire** : L'initialisation doit s'effectuer depuis un thread d'interface utilisateur
 - **Session utilisateur** : Impossible d'exécuter en Session 0 (service Windows traditionnel)

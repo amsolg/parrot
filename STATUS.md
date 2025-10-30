@@ -1,22 +1,40 @@
 # STATUS - Parrot
 
 ## État Actuel du Projet
-**Phase Actuelle :** Phase 1 - Infrastructure de Base (Préparation)
-**Dernière Mise à Jour :** 29 octobre 2025
+**Phase Actuelle :** Phase 1 - Infrastructure de Base (En cours)
+**Dernière Mise à Jour :** 30 octobre 2025
 
 ## Fonctionnalités Implémentées ✅
+
+### Solution Visual Studio Créée et Configurée
+- ✅ **Parrot.sln** : Solution Visual Studio avec 3 projets configurés
+- ✅ **Projet UWP principal (Parrot)** :
+  - Target Framework: `net6.0-windows10.0.22621.0`
+  - Minimum Version: `10.0.17763.0` (Windows 10 version 1809)
+  - PublishAot désactivé pour compatibilité API UWP
+  - Support multi-plateforme: x86, x64, ARM64
+- ✅ **Projet de packaging (Parrot.Package)** :
+  - Windows Application Packaging Project pour MSIX
+  - Configuration de base créée
+  - Extensions à ajouter en Phase 4-5
+- ✅ **Projet de tests (Parrot.Tests)** :
+  - UWP Unit Test App avec MSTest
+  - Versions alignées avec le projet principal
+  - Prêt pour implémentation des tests unitaires
+
 ### Templates Phase 1 Prêts
 - ✅ **SystemCompatibilityChecker** : Template complet avec validation API Windows
 - ✅ **PermissionManager** : Template complet avec gestion permissions utilisateur
 - ✅ **StructuredLogger** : Template complet avec infrastructure Serilog
 - ✅ **Configuration packages** : Liste complète des packages NuGet requis
 
-### Documentation Complétée
+### Documentation Complétée et Mise à Jour
 - ✅ Architecture détaillée définie
 - ✅ Plan de développement en 7 phases établi
-- ✅ Contraintes techniques identifiées
+- ✅ Contraintes techniques identifiées et mises à jour
 - ✅ Stratégie de tests planifiée
 - ✅ Templates de tous les composants Phase 1
+- ✅ **Décision architecturale** : Version minimale ajustée à 10.0.17763.0
 
 ## Tests en Place 🧪
 ### Tests Unitaires - Templates Prêts
@@ -30,7 +48,7 @@ Aucun test d'intégration implémenté - stratégie définie dans l'architecture
 
 ## Problèmes Connus ⚠️
 ### Contraintes Techniques Critiques
-- **Windows 10+ obligatoire** : API UserNotificationListener non disponible sur versions antérieures
+- **Windows 10 version 1809+ obligatoire** : Version minimale 10.0.17763.0 (octobre 2018)
 - **Permissions utilisateur** : Nécessite consentement explicite et révocable à tout moment
 - **Thread UI requis** : Initialisation obligatoire depuis thread d'interface utilisateur
 - **Session utilisateur** : Impossible d'exécuter en Session 0 (service Windows traditionnel)
@@ -42,21 +60,28 @@ Aucun test d'intégration implémenté - stratégie définie dans l'architecture
 - Optimisation énergétique pour tâche d'arrière-plan
 
 ## Dernière Action Effectuée 🎯
-Préparation des templates de code pour la Phase 1 incluant :
-- Templates SystemCompatibilityChecker, PermissionManager, StructuredLogger
-- Templates tests unitaires pour chaque composant
-- Configuration packages NuGet documentée
-- En attente de l'installation de Visual Studio Community 2022
+**30 octobre 2025** : Création et configuration complète de la solution Visual Studio
+- ✅ Solution Parrot.sln avec 3 projets créée
+- ✅ Versions framework ajustées et documentées
+- ✅ PublishAot désactivé pour compatibilité
+- ✅ Projet de tests unitaires configuré
+- ✅ Documentation mise à jour (DECISIONS.md, ARCHITECTURE.md, README.md, STATUS.md)
 
 ## Prochaine Étape Immédiate 🚀
-**Phase 1 : Création Solution UWP et Implémentation**
+**Phase 1 : Implémentation des Composants de Base**
 
-### Actions Concrètes (dès VS installé)
-1. Créer la solution Visual Studio avec projet UWP
-2. Copier les templates vers les vrais fichiers source
-3. Installer les packages NuGet requis (Serilog, MSTest, Moq)
-4. Implémenter et tester les composants
-5. Valider le fonctionnement sur le système réel
+### Actions Concrètes
+1. Ajouter référence de projet : Parrot.Tests → Parrot
+2. Installer les packages NuGet requis :
+   - Dans **Parrot** : Serilog (avec sinks Console, File, EventLog)
+   - Dans **Parrot.Tests** : MSTest, Moq, Coverlet (code coverage)
+3. Créer structure de dossiers `Core/` dans le projet Parrot
+4. Copier et adapter les templates vers les fichiers source :
+   - SystemCompatibilityChecker.cs
+   - PermissionManager.cs
+   - StructuredLogger.cs
+5. Implémenter les tests unitaires correspondants
+6. Valider le build et l'exécution des tests
 
 ### Critères de Succès Phase 1
 - Validation de disponibilité API UserNotificationListener fonctionnelle

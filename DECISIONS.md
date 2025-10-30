@@ -133,6 +133,23 @@ Ce fichier trace chronologiquement toutes les décisions architecturales importa
 - Nécessite certificat de signature pour distribution
 - Simplifie la gestion des dépendances et mises à jour
 
+### 30 octobre 2025 - Ajustement Version Minimale Windows
+**Contexte :** Lors de la création de la solution Visual Studio, la version minimale 10.0.14393.0 n'était pas disponible dans les options proposées
+
+**Décision :** Utiliser Windows 10 version 1809 (Build 17763) comme version minimale au lieu de version 1607 (Build 14393)
+
+**Raison :**
+- Build 14393 (2016) trop ancien, non disponible dans Visual Studio 2022
+- Build 17763 (octobre 2018) reste compatible avec l'API UserNotificationListener
+- Toujours largement déployé (Windows 10 1809+)
+- Meilleure stabilité et support des API modernes
+
+**Impact :**
+- Exclut Windows 10 versions 1607-1803 (builds 14393-17134)
+- Réduit marginalement la base d'utilisateurs potentiels
+- Améliore la stabilité et le support des fonctionnalités
+- Configuration : `<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>`
+
 ## Template pour Nouvelles Décisions
 ### [DATE] - [TITRE DE LA DÉCISION]
 **Contexte :** [Description du problème ou situation nécessitant une décision]

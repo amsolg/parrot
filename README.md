@@ -10,7 +10,7 @@ Parrot est un service de capture et d'envoi d'événements non applicatifs vers 
 - **Extensibilité** : Base pour futures captures (key logging, surveillance processus)
 
 ## Prérequis Système
-- **Windows 10** version 10.0.14393.0 minimum
+- **Windows 10** version 10.0.17763.0 minimum (version 1809, octobre 2018)
 - **Session utilisateur** active (impossible en Session 0)
 - **Permissions utilisateur** : Consentement explicite pour accès aux notifications
 - **Package MSIX** : Déploiement via identité d'application
